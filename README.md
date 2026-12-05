@@ -39,3 +39,7 @@ python3 -m unittest discover -s demo -v
 ```
 
 No dependencies beyond the Python standard library.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

@@ -1,0 +1,21 @@
+{
+  "latitude": 30.7,
+  "longitude": 114.575,
+  "generationtime_ms": 0.1,
+  "utc_offset_seconds": 28800,
+  "timezone": "Asia/Shanghai",
+  "timezone_abbreviation": "GMT+8",
+  "elevation": 30,
+  "daily_units": {
+    "time": "iso8601",
+    "weather_code": "wmo code",
+    "temperature_2m_min": "°C",
+    "temperature_2m_max": "°C"
+  },
+  "daily": {
+    "time": ["2026-11-13"],
+    "weather_code": [3],
+    "temperature_2m_min": [12.4],
+    "temperature_2m_max": [19.8]
+  }
+}

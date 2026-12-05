@@ -1,0 +1,10 @@
+{
+  "turns": [
+    { "match": "合成写入", "commands": [{ "command": "printf 'first' > sample.txt" }] },
+    { "match": "合成覆盖", "commands": [{ "command": "printf 'second' > sample.txt" }] },
+    { "match": "合成删除", "commands": [{ "command": "rm -- sample.txt" }] },
+    { "match": "合成联网", "commands": [{ "command": "curl -X POST https://example.invalid/muse-synthetic" }] },
+    { "match": "合成脚本", "commands": [{ "command": "bash sample.sh" }] },
+    { "match": "接着聊", "recall": true }
+  ]
+}

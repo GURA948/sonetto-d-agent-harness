@@ -1,0 +1,7 @@
+{
+  "lead": {"model": "gpt-6.2-sol", "skills": ["product-discovery"]},
+  "analyst": {"model": "gpt-6.2-sol", "skills": ["product-discovery"]},
+  "developer": {"model": "deepseek-v4.1-flash", "skills": ["root-cause-debugging", "verify-evidence"]},
+  "qa": {"model": "deepseek-v4.1-flash", "skills": ["verify-evidence"]},
+  "integrator": {"model": "deepseek-v4.1-flash", "skills": ["verify-evidence"]}
+}

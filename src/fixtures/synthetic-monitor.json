@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "sources": {
+    "fixture-price": [
+      {"synthetic":true,"kind":"price","url":"https://shop.example.invalid/lamps/paper-star","title":"虚构纸星台灯","author":"虚构灯具商店","text":"列表标价 99 元，有券标；资格与最终到手价尚未核实。","publishedAt":1794528000000,"priceCents":9900,"currency":"CNY","specification":"演练款 · 暖白色","terms":"券资格、到手价与活动结束时间待核实","finalPriceVerified":false,"validUntil":null}
+    ],
+    "fixture-codex": [
+      {"synthetic":true,"kind":"statement","url":"https://posts.example.invalid/demo-author/codex-reset-demo","title":"虚构 Codex 额度重置公告","author":"虚构发布者（不是 OpenAI 人员）","text":"仅供演练：Codex 额度重置时间示例。并非真实公告。","publishedAt":1794528000000}
+    ]
+  }
+}

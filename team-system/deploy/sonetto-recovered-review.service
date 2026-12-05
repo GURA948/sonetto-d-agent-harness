@@ -1,0 +1,7 @@
+[Unit]
+Description=Settle retained Sonetto reviews when the H4 preflight is ready
+ConditionPathExists=%h/.config/sonetto/recovered-review.env
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sonetto-recovered-review

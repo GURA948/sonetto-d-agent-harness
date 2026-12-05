@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "label": "合成测试课表（虚构课程与教室）",
+  "termStart": "2026-11-09",
+  "weekCount": 4,
+  "periods": [
+    { "number": 1, "start": "08:00", "end": "08:45" },
+    { "number": 2, "start": "08:55", "end": "09:40" },
+    { "number": 3, "start": "10:00", "end": "10:45" },
+    { "number": 4, "start": "10:55", "end": "11:40" }
+  ],
+  "courses": [
+    { "id": "synthetic-mon", "name": "虚构星图入门", "weekday": 1, "weeks": [1, 3], "periods": [1, 2], "classroom": "虚构星河楼 A-101" },
+    { "id": "synthetic-mon-even", "name": "虚构色彩实验", "weekday": 1, "weeks": [2, 4], "periods": [3, 4], "classroom": "虚构云帆楼 B-202" },
+    { "id": "synthetic-fri", "name": "虚构纸桥设计", "weekday": 5, "weeks": [1, 2, 3, 4], "periods": [1, 2], "classroom": "虚构星河楼 A-103" },
+    { "id": "synthetic-sat", "name": "虚构模型工坊", "weekday": 6, "weeks": [1, 3], "periods": [3, 4], "classroom": "虚构云帆楼 B-205" },
+    { "id": "synthetic-sun", "name": "虚构观测练习", "weekday": 7, "weeks": [1, 2, 3, 4], "periods": [1], "classroom": null }
+  ]
+}

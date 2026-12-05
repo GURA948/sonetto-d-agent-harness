@@ -1,0 +1,12 @@
+{
+  "name": "@deepseek-ai/dsh-sonetto-resource-guardian",
+  "version": "0.1.0-rg1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": "./index.mjs", "./guardian": "./guardian.mjs", "./package.json": "./package.json" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "scripts": { "test": "node --test test/guardian.test.mjs test/facts.test.mjs" },
+  "peerDependencies": { "@deepseek-ai/cordis": "4.1.0", "@deepseek-ai/dsh-tools": "0.2.2-rc.5" },
+  "description": "Read-only Linux resource checks, admission policy and preview-only cleanup candidates for Sonetto"
+}

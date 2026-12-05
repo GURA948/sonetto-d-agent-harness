@@ -1,0 +1,5 @@
+{
+  "contract": "sonetto-paperclip-v1",
+  "baseUrl": "http://127.0.0.1:33125",
+  "tokenFile": "/home/user/Codex/Sonetto/dev-github/worktrees/project-management-product-20261125/environments/teams/project-product/.adapter-token"
+}

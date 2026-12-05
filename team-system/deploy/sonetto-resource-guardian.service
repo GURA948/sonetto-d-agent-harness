@@ -1,0 +1,9 @@
+[Unit]
+Description=Sonetto Resource Guardian read-only check
+ConditionPathExists=%h/.config/sonetto/resource-guardian.env
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sonetto-resource-guardian
+Nice=10
+IOSchedulingClass=idle

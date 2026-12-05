@@ -1,2 +1,43 @@
+# Secrets and local env. Never commit real keys.
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+.pnpm-store/
+.cache/
+data/
+.test-data/
+
+# Local tool and OS noise
+.DS_Store
+*.log
+.codex/
+
+# Trial-only vendored plugin peer links (created by trial setup, not source)
+trial/vendor/cam-dsh/node_modules/
+
+# Python / team-system lab state
 __pycache__/
+.upstream/
+/upstream
+environments/
 *.pyc
+evidence/*
+!evidence/source-lock.tsv
+!evidence/project-management/
+evidence/project-management/*
+!evidence/project-management/acceptance.json
+!evidence/project-management/rework-acceptance.json
+!evidence/project-management/roles-acceptance.json
+!evidence/project-management/product-acceptance.json
+!evidence/project-management/genchange-acceptance-20261126.json
+!evidence/project-management/focus-summary.patch
+!evidence/hk-r4-real-paperclip-20261126/
+!evidence/hk-r4-real-paperclip-20261126/**
+!evidence/hk-native-gaps-20261126/
+!evidence/hk-native-gaps-20261126/**

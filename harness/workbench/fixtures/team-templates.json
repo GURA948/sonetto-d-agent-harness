@@ -1,0 +1,51 @@
+{
+  "templates": [
+    {
+      "id": "dev",
+      "name": "开发小组",
+      "description": "实现、审查与交付",
+      "version": "fixture-dev-1",
+      "builtin": true,
+      "roles": [
+        {
+          "key": "reviewer",
+          "code": "dev-reviewer",
+          "name": "审查员",
+          "purpose": "独立检查候选 SHA",
+          "instructions": "只提交一个审查决定。",
+          "toolTemplate": "review",
+          "modelStrategy": "inherit",
+          "model": null,
+          "reasoningLevel": null
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "name": "剪视频小组",
+      "description": "策划、剪辑与验收",
+      "version": "fixture-video-1",
+      "builtin": true,
+      "roles": [
+        {
+          "key": "editor",
+          "code": "video-editor",
+          "name": "剪辑师",
+          "purpose": "按脚本完成剪辑与导出",
+          "instructions": "按分镜完成剪辑并提交导出回执。",
+          "toolTemplate": "implement",
+          "modelStrategy": "inherit",
+          "model": null,
+          "reasoningLevel": null
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "templateId": "dev",
+    "templateVersion": "fixture-dev-1",
+    "version": "fixture-selection-0",
+    "appliedAt": 1764000000000,
+    "pendingRequestId": null
+  }
+}

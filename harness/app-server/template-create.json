@@ -1,0 +1,1156 @@
+{
+ "messages": [],
+ "projection": {
+  "activeToolCalls": [],
+  "backgroundJobs": [],
+  "contextUsed": 0,
+  "contextWindow": 200000,
+  "mode": "build",
+  "pendingPermissions": [],
+  "sessionId": "unknown",
+  "status": "idle",
+  "target": null,
+  "totalTokenCount": 0,
+  "turnCount": 0
+ },
+ "protocol": {
+  "name": "ZCode Protocol",
+  "version": 1
+ },
+ "runtime": {
+  "eventSeq": 0,
+  "pendingRequestIds": [],
+  "goalVerifications": [],
+  "goalVerificationTimeline": [],
+  "stateRevision": 0
+ },
+ "session": {
+  "createdAt": 1795489485197,
+  "mode": "build",
+  "model": {
+   "providerId": "bf4c1123-28f0-4ca1-883a-35085471c8dc",
+   "modelId": "deepseek-flash"
+  },
+  "traceId": "9bd9ce04-080f-4073-beb2-6a05e9b1485d",
+  "sessionId": "sess_cfb772b6-70dd-4389-acd8-b4df14528c0e",
+  "sessionKind": "interactive",
+  "status": "idle",
+  "target": null,
+  "title": "",
+  "updatedAt": 1795489485197,
+  "workspace": {
+   "workspacePath": "D:/Codex/Sonetto/artifacts/vertin-workbench-v1/workspace",
+   "workspaceKey": "D:\\CODEX\\SONETTO\\ARTIFACTS\\VERTIN-WORKBENCH-V1\\WORKSPACE"
+  }
+ },
+ "settings": {
+  "mode": {
+   "current": "build"
+  },
+  "model": {
+   "available": [
+    {
+     "ref": {
+      "providerId": "bf4c1123-28f0-4ca1-883a-35085471c8dc",
+      "modelId": "deepseek-flash"
+     },
+     "label": "deepseek-flash",
+     "providerLabel": "deepseek",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 384000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "disabled",
+        "label": "disabled"
+       },
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "98704b47-5523-48f0-be50-5ef423fadd8f",
+      "modelId": "deepseek-v4.1-flash"
+     },
+     "label": "deepseek-v4.1-flash",
+     "providerLabel": "opencode",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 384000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "98704b47-5523-48f0-be50-5ef423fadd8f",
+      "modelId": "deepseek-v4-flash"
+     },
+     "label": "deepseek-v4-flash",
+     "providerLabel": "opencode",
+     "contextWindow": 400000,
+     "maxOutputTokens": 384000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": false,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "98704b47-5523-48f0-be50-5ef423fadd8f",
+      "modelId": "glm-5.3-flash"
+     },
+     "label": "glm-5.3-flash",
+     "providerLabel": "opencode",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 131072,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": true,
+       "supportsAudio": false,
+       "supportsPdf": true
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "new-provider-3",
+      "modelId": "deepseek-v4.1-flash"
+     },
+     "label": "deepseek-v4.1-flash",
+     "providerLabel": "新供应商",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 384000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "disabled",
+        "label": "disabled"
+       },
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "e8043eb9-8e26-53f4-9d5d-e13f30b83b55",
+      "modelId": "deepseek-v4.1-flash"
+     },
+     "label": "deepseek-v4.1-flash",
+     "providerLabel": "卡扣日卡",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 384000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "disabled",
+        "label": "disabled"
+       },
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "new-provider-6",
+      "modelId": "deepseek-v4.1-flash"
+     },
+     "label": "deepseek-v4.1-flash",
+     "providerLabel": "新供应商 4",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 384000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "disabled",
+        "label": "disabled"
+       },
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "openai",
+      "modelId": "gpt-6.1-terra"
+     },
+     "label": "gpt-6.1-terra",
+     "providerLabel": "OpenAI",
+     "contextWindow": 1050000,
+     "maxOutputTokens": 128000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "none",
+        "label": "none"
+       },
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "medium",
+        "label": "medium"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "xhigh",
+        "label": "xhigh"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": true
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "openai",
+      "modelId": "gpt-6-astra"
+     },
+     "label": "gpt-6-astra",
+     "providerLabel": "OpenAI",
+     "contextWindow": 1050000,
+     "maxOutputTokens": 128000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "medium",
+        "label": "medium"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "xhigh",
+        "label": "xhigh"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": true
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "openai",
+      "modelId": "gpt-5.6-terra"
+     },
+     "label": "gpt-5.6-terra",
+     "providerLabel": "OpenAI",
+     "contextWindow": 1050000,
+     "maxOutputTokens": 128000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "none",
+        "label": "none"
+       },
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "medium",
+        "label": "medium"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "xhigh",
+        "label": "xhigh"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": true
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "openai",
+      "modelId": "gpt-6.1-sol"
+     },
+     "label": "gpt-6.1-sol",
+     "providerLabel": "OpenAI",
+     "contextWindow": 500000,
+     "maxOutputTokens": 128000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "medium",
+        "label": "medium"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "xhigh",
+        "label": "xhigh"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": true
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "openai",
+      "modelId": "gpt-6-luna"
+     },
+     "label": "gpt-6-luna",
+     "providerLabel": "OpenAI",
+     "contextWindow": 1050000,
+     "maxOutputTokens": 128000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "none",
+        "label": "none"
+       },
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "medium",
+        "label": "medium"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "xhigh",
+        "label": "xhigh"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": true
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "opencode-go-chat",
+      "modelId": "minimax-m3.1-flash"
+     },
+     "label": "minimax-m3.1-flash",
+     "providerLabel": "OpenCode Go (Chat)",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 131072,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": true,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "opencode-go-chat",
+      "modelId": "kimi-k3.1-pro"
+     },
+     "label": "kimi-k3.1-pro",
+     "providerLabel": "OpenCode Go (Chat)",
+     "contextWindow": 1048576,
+     "maxOutputTokens": 131072,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": true,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "opencode-go-chat",
+      "modelId": "glm-5.3-flash"
+     },
+     "label": "glm-5.3-flash",
+     "providerLabel": "OpenCode Go (Chat)",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 131072,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": true,
+       "supportsAudio": false,
+       "supportsPdf": true
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "opencode-go-chat",
+      "modelId": "glm-5.3"
+     },
+     "label": "glm-5.3",
+     "providerLabel": "OpenCode Go (Chat)",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 131072,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": false,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "opencode-go-chat",
+      "modelId": "kimi-k3"
+     },
+     "label": "kimi-k3",
+     "providerLabel": "OpenCode Go (Chat)",
+     "contextWindow": 1048576,
+     "maxOutputTokens": 131072,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": true,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "opencode-go-chat",
+      "modelId": "kimi-k2.7-code"
+     },
+     "label": "kimi-k2.7-code",
+     "providerLabel": "OpenCode Go (Chat)",
+     "contextWindow": 262144,
+     "maxOutputTokens": 262144,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "enabled",
+        "label": "enabled"
+       }
+      ],
+      "defaultLevel": "enabled"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": true,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "opencode-go-chat",
+      "modelId": "deepseek-v4.1-flash"
+     },
+     "label": "deepseek-v4.1-flash",
+     "providerLabel": "OpenCode Go (Chat)",
+     "contextWindow": 600000,
+     "maxOutputTokens": 384000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "opencode-go-chat",
+      "modelId": "deepseek-v4-pro"
+     },
+     "label": "deepseek-v4-pro",
+     "providerLabel": "OpenCode Go (Chat)",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 384000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": false,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "opencode-go-chat",
+      "modelId": "mimo-v2.6-pro"
+     },
+     "label": "mimo-v2.6-pro",
+     "providerLabel": "OpenCode Go (Chat)",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 131072,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "disabled",
+        "label": "disabled"
+       },
+       {
+        "value": "enabled",
+        "label": "enabled"
+       }
+      ],
+      "defaultLevel": "enabled"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": true,
+       "supportsAudio": true,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "opencode-go-chat",
+      "modelId": "mimo-v2.6-flash"
+     },
+     "label": "mimo-v2.6-flash",
+     "providerLabel": "OpenCode Go (Chat)",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 131072,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "disabled",
+        "label": "disabled"
+       },
+       {
+        "value": "enabled",
+        "label": "enabled"
+       }
+      ],
+      "defaultLevel": "enabled"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": true,
+       "supportsAudio": true,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "opencode-go-chat",
+      "modelId": "hy4-flash-free"
+     },
+     "label": "hy4-flash-free",
+     "providerLabel": "OpenCode Go (Chat)",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "disabled",
+        "label": "disabled"
+       },
+       {
+        "value": "enabled",
+        "label": "enabled"
+       }
+      ],
+      "defaultLevel": "enabled"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "new-provider",
+      "modelId": "SCNet-Max"
+     },
+     "label": "SCNet-Max",
+     "providerLabel": "新供应商 2",
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "disabled",
+        "label": "disabled"
+       },
+       {
+        "value": "enabled",
+        "label": "enabled"
+       }
+      ],
+      "defaultLevel": "enabled"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": false,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    },
+    {
+     "ref": {
+      "providerId": "new-provider-2",
+      "modelId": "deepseek-v4.1-flash"
+     },
+     "label": "deepseek-v4.1-flash",
+     "providerLabel": "新供应商 3",
+     "contextWindow": 700000,
+     "maxOutputTokens": 384000,
+     "reasoning": {
+      "levels": [
+       {
+        "value": "disabled",
+        "label": "disabled"
+       },
+       {
+        "value": "low",
+        "label": "low"
+       },
+       {
+        "value": "high",
+        "label": "high"
+       },
+       {
+        "value": "max",
+        "label": "max"
+       }
+      ],
+      "defaultLevel": "max"
+     },
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "outputFormat": {
+       "supportsText": true
+      }
+     }
+    }
+   ],
+   "current": {
+    "providerId": "bf4c1123-28f0-4ca1-883a-35085471c8dc",
+    "modelId": "deepseek-flash",
+    "options": {
+     "reasoningLevel": "max"
+    }
+   },
+   "lastUsed": {
+    "providerId": "bf4c1123-28f0-4ca1-883a-35085471c8dc",
+    "modelId": "deepseek-flash"
+   }
+  },
+  "permission": {
+   "mode": "build"
+  },
+  "thoughtLevel": {
+   "available": [
+    {
+     "label": "disabled",
+     "value": "disabled"
+    },
+    {
+     "label": "low",
+     "value": "low"
+    },
+    {
+     "label": "high",
+     "value": "high"
+    },
+    {
+     "label": "max",
+     "value": "max"
+    }
+   ],
+   "current": "max",
+   "enabled": true
+  }
+ },
+ "slashCommands": [
+  {
+   "description": "Show or set the current session goal.",
+   "inputHint": "/goal [pause|resume|clear|replace <objective>|<objective>]",
+   "name": "goal",
+   "source": "builtin"
+  },
+  {
+   "description": "Compact the current conversation with optional instructions.",
+   "inputHint": "/compact [instructions]",
+   "name": "compact",
+   "source": "builtin"
+  },
+  {
+   "description": "Create or update workspace AGENTS.md instructions.",
+   "inputHint": "/init [notes]",
+   "name": "init",
+   "source": "builtin"
+  },
+  {
+   "description": "Show visit analytics of a ZCode Sites site.",
+   "inputHint": "/site-analytics [site id] [24h|7d|30d]",
+   "name": "site-analytics",
+   "source": "custom"
+  },
+  {
+   "description": "Hide or show the ZCode badge on the linked ZCode Sites site.",
+   "inputHint": "/site-badge hide | show",
+   "name": "site-badge",
+   "source": "custom"
+  },
+  {
+   "description": "Deploy this project to ZCode Sites, or redeploy the linked site.",
+   "inputHint": "/site-deploy [site id or notes]",
+   "name": "site-deploy",
+   "source": "custom"
+  },
+  {
+   "description": "Show the logs of a ZCode Sites deployment and explain any failure.",
+   "inputHint": "/site-logs [deployment id]",
+   "name": "site-logs",
+   "source": "custom"
+  },
+  {
+   "description": "Take the linked ZCode Sites site offline.",
+   "inputHint": "/site-offline [site id]",
+   "name": "site-offline",
+   "source": "custom"
+  },
+  {
+   "description": "Bring the linked ZCode Sites site back online.",
+   "inputHint": "/site-online [site id]",
+   "name": "site-online",
+   "source": "custom"
+  },
+  {
+   "description": "Show the ZCode Sites site linked to this project.",
+   "inputHint": "/site-status [site id]",
+   "name": "site-status",
+   "source": "custom"
+  },
+  {
+   "description": "Show ZCode Sites usage and plan limits.",
+   "inputHint": "/site-usage",
+   "name": "site-usage",
+   "source": "custom"
+  }
+ ],
+ "todos": [],
+ "todoGroups": []
+}

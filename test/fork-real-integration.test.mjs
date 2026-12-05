@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { fixture, request } from './helpers.mjs';
+import { ConversationService } from '../dist/conversation.js';
+import { DshHost } from '../dist/dsh-host.js';
+import { createLogger } from '../dist/logger.js';
+import { apiHandler } from '../dist/server.js';
+
+test('real DSH creates a branch, binds it once, resumes it, and preserves inherited history', async t => {
+  const { config, store, cleanup } = await fixture(t);
+  const host = new DshHost(config), chat = new ConversationService(store, host, createLogger([], () => {}));
+  cleanup(() => chat.close());
+  const token = 'a'.repeat(43), headers = { authorization: `Bearer ${token}` };
+  const api = apiHandler({ ...config, pairingToken: token, phoneToolToken: 'b'.repeat(43) }, chat);
+  const session = store.createSession();
+  const first = chat.send(session.id, 'SYNTHETIC_PARENT_ONE'); await chat.settled();
+  assert.equal(store.turn(first.id).status, 'completed');
+  const second = chat.send(session.id, 'SYNTHETIC_PARENT_TWO'); await chat.settled();
+  assert.equal(store.turn(second.id).status, 'completed');
+  const requestId = randomUUID(), path = `/v1/sessions/${session.id}/forks`;
+  assert.equal((await request(api, 'POST', path, { requestId, turnId: second.id, mode: 'after' }, headers)).status, 202);
+  await chat.settled();
+  assert.equal((await request(api, 'GET', `${path}/${requestId}`, undefined, headers)).body.state, 'ready');
+  const externalKey = `dshgo:${randomUUID()}`;
+  const bound = await request(api, 'POST', `${path}/${requestId}/bind`, { externalKey }, headers);
+  assert.equal(bound.status, 200);
+  const history = await request(api, 'GET', `/v1/sessions/${bound.body.id}/inherited-history?limit=50`, undefined, headers);
+  assert.deepEqual(history.body.turns.map(row => row.id), [first.id, second.id]);
+  const child = chat.send(bound.body.id, 'SYNTHETIC_CHILD'); await chat.settled();
+  assert.equal(store.turn(child.id).status, 'completed');
+  assert.equal((await request(api, 'POST', `${path}/${requestId}/bind`, { externalKey }, headers)).body.id, bound.body.id);
+});

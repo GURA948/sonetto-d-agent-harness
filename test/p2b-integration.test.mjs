@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { ConversationService } from '../dist/conversation.js';
+import { DshHost } from '../dist/dsh-host.js';
+import { createLogger } from '../dist/logger.js';
+import { fixture, stdioAllowed } from './helpers.mjs';
+
+test('official DSH Host runs life tools, resumes independent side history and reads corrections; temporary input never reaches persistent Host', { timeout: 90000 }, async (t) => {
+  if (!await stdioAllowed(t)) return;
+  const { config, store, cleanup } = await fixture(t);
+  const host = new DshHost(config), chat = new ConversationService(store, host, createLogger([], () => {}));
+  cleanup(() => chat.close());
+  const main = chat.createSession({ kind: 'main' }), side = chat.createSession({ kind: 'side', title: '虚构纸桥' });
+  const send = async (id, text) => { const turn = chat.send(id, text); await chat.settled(); const result = chat.turn(turn.id); assert.equal(result.status, 'completed'); return result; };
+  await send(side.id, '/suggest 整理虚构纸桥');
+  assert.equal(store.life.todos().length, 0);
+  await send(side.id, '/agree'); await send(side.id, '/agree');
+  assert.equal(store.life.todos().length, 1);
+  await send(main.id, '/remember 虚构颜色：虚构青绿');
+  assert.match((await send(side.id, '/memory')).reply, /虚构青绿/);
+  await host.close();
+  await send(main.id, '/remember 虚构颜色：虚构暖白');
+  const memory = await send(side.id, '/memory');
+  assert.match(memory.reply, /虚构暖白/); assert.equal(memory.reply.includes('虚构青绿'), false);
+  const decision = await send(side.id, '纸桥旧决定采用虚构轻纸');
+  const recalled = await send(main.id, '/history 虚构轻纸');
+  assert.ok(recalled.reply.includes(side.id)); assert.ok(recalled.reply.includes(decision.id));
+  const temporary = chat.createSession({ kind: 'temporary' });
+  await send(temporary.id, '虚构临时记号集成样品');
+  assert.match((await send(temporary.id, '刚才的测试信息是什么')).reply, /虚构临时记号集成样品/);
+  assert.equal(JSON.stringify(store.life.ordinarySnapshot()).includes('虚构临时记号集成样品'), false);
+  assert.equal(store.sessions().some((row) => row.id === temporary.id), false);
+  await send(main.id, '/forget 虚构颜色');
+  await host.close();
+  assert.match((await send(side.id, '/memory')).reply, /没有有效/);
+  assert.equal(store.life.search('虚构青绿').length, 0);
+});

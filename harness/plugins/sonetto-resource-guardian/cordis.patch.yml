@@ -1,0 +1,7 @@
+# Sonetto resource guardian candidate. One host-level entry, disabled by default.
+# Enable explicitly only in an isolated DSH_HOME. Mounts, scratch roots and host
+# seams are supplied by the enabling host; tool arguments cannot name paths/PIDs.
+- insert:
+  - id: sonetto-resource-guardian
+    name: '@deepseek-ai/dsh-sonetto-resource-guardian'
+    disabled: true

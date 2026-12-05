@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch the approved Sonetto Harness publication plan %i
+
+[Path]
+PathChanged=%E/sonetto/maintenance/%i/candidate.json
+
+[Install]
+WantedBy=default.target

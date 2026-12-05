@@ -1,0 +1,211 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { until, request } from './helpers.mjs';
+import { openTrialDom, openSecondary } from './p1d-helpers.mjs';
+import { lifeFixture } from './p2b-helpers.mjs';
+
+test('shipped React todo page completes the same record once, keeps provenance and shows undated items', async (t) => {
+  const { api, chat, store, send } = await lifeFixture(t);
+  const main = chat.createSession({});
+  await send(main.id, '/todo 整理虚构星图');
+  const todo = store.life.todos()[0];
+  const { document, click, calls } = await openTrialDom(t, api);
+  await until(() => document.querySelector('.message-user'));
+  await openSecondary({ document, click }, 'todos');
+  const card = await until(() => document.querySelector(`[data-todo-id="${todo.id}"]`));
+  assert.match(card.textContent, /没有设定时间/); assert.match(card.textContent, /查看来源对话/);
+  click(card.querySelector('.todo-check')); click(card.querySelector('.todo-check'));
+  await until(() => store.life.todo(todo.id).status === 'completed');
+  await until(() => document.querySelector('.closed-todos')?.textContent.includes('已完成'));
+  const writes = calls.filter((call) => call.path === `/v1/todos/${todo.id}/complete`);
+  assert.equal(writes.length, 1); assert.equal(writes[0].value.version, todo.version);
+});
+
+test('shipped chat suggestion card establishes no todo until its agreement button; double click leaves one item', async (t) => {
+  const { api, chat, store, send } = await lifeFixture(t);
+  const main = chat.createSession({});
+  const source = await send(main.id, '/suggest 准备虚构纸船');
+  const proposal = store.life.proposals(main.id)[0];
+  const { document, click, calls } = await openTrialDom(t, api);
+  const card = await until(() => document.querySelector('.suggested-todo'));
+  assert.equal(card.previousElementSibling?.getAttribute('data-turn-id'), source.id);
+  assert.match(card.textContent, /尚未建立/); assert.equal(store.life.todos().length, 0);
+  click(card.querySelector('button')); click(card.querySelector('button'));
+  await until(() => store.life.todos().length === 1);
+  await until(() => !document.querySelector('.suggested-todo'));
+  assert.equal(calls.filter((call) => call.path === `/v1/todo-proposals/${proposal.id}/agree`).length, 1);
+  assert.equal(store.life.todos()[0].consent, 'agreement');
+});
+
+test('shipped page forks the chosen message, switches independent histories, archives without cancellation and previews deletion', async (t) => {
+  const { api, chat, store, send } = await lifeFixture(t);
+  const main = chat.createSession({});
+  const source = await send(main.id, '虚构纸船选择苔绿纸');
+  const { document, click, calls } = await openTrialDom(t, api);
+  const bubble = await until(() => document.querySelector('.message-user'));
+  assert.ok(!bubble.textContent.includes('另开侧聊'));
+  const open = document.createEvent('MouseEvent');
+  open.initEvent('contextmenu', true, true);
+  bubble.dispatchEvent(open);
+  click(await until(() => document.querySelector('[role="menu"] button')));
+  const form = await until(() => document.querySelector('.fork-panel'));
+  assert.equal(form.querySelector('textarea').value, source.message);
+  const submit = document.createEvent('Event'); submit.initEvent('submit', true, true); form.dispatchEvent(submit);
+  await until(() => store.sessions().length === 2);
+  const side = store.sessions().find((row) => row.kind === 'side');
+  await until(() => document.querySelector('.chat-source'));
+  assert.match(document.querySelector('.chat-source').textContent, /来源消息/);
+  assert.equal(document.querySelector('.transcript').textContent.includes(source.message), false);
+  assert.equal(side.sourceTurnId, source.id); assert.equal(side.carriedContent, source.message);
+  click(document.querySelector('[data-chat-source]'));
+  const highlighted = await until(() => document.querySelector('.source-highlight'));
+  assert.equal(highlighted.getAttribute('data-turn-id'), source.id);
+  const back = Array.from(document.querySelectorAll('.chat-source button')).find((button) => button.textContent === '返回侧聊');
+  click(back);
+  await until(() => document.querySelector('[data-chat-source]'));
+  const todo = store.life.addTodo({ sessionId: side.id, title: '虚构侧聊工作', requestKey: 'ui-work' });
+  click(document.querySelector('[aria-label="刷新页面数据"]'));
+  click(document.querySelector('[data-nav="sessions"]'));
+  let row = await until(() => document.querySelector(`[data-session-id="${side.id}"]`));
+  click(Array.from(row.querySelectorAll('button')).find((button) => button.textContent === '归档'));
+  await until(() => store.session(side.id).archived === 1);
+  assert.equal(store.life.todo(todo.id).status, 'open');
+  await until(() => !document.querySelector(`[data-session-id="${side.id}"]`));
+  click(Array.from(document.querySelectorAll('.session-view-switch button')).find((button) => button.textContent === '已归档'));
+  row = await until(() => {
+    const next = document.querySelector(`[data-session-id="${side.id}"]`);
+    return next?.textContent.includes('移回列表') && next;
+  });
+  click(Array.from(row.querySelectorAll('button')).find((button) => button.textContent === '删除…'));
+  const preview = await until(() => document.querySelector('.deletion-panel'));
+  assert.match(preview.textContent, /虚构侧聊工作/); assert.equal(store.session(side.id).deletedAt, null);
+  click(preview.querySelector('.button-danger'));
+  await until(() => !store.sessions().some((entry) => entry.id === side.id));
+  await until(() => document.querySelector('.topbar-title h1').textContent !== side.title);
+  assert.equal(store.life.todos().length, 0);
+  assert.equal(calls.filter((call) => call.path === `/v1/sessions/${side.id}/delete`).length, 1);
+});
+
+test('shipped message menu preserves the edit draft across a version conflict and deletes only after confirmation', async (t) => {
+  const { api, chat, store, send } = await lifeFixture(t);
+  const session = chat.createSession({});
+  const source = await send(session.id, '虚构纸船原文');
+  const { document, window, click, calls } = await openTrialDom(t, api);
+  const turn = await until(() => document.querySelector(`[data-turn-id="${source.id}"]`));
+  const bubble = turn.querySelector('.message-user');
+  const action = async (label) => {
+    const context = document.createEvent('MouseEvent');
+    context.initEvent('contextmenu', true, true);
+    bubble.dispatchEvent(context);
+    const menu = await until(() => document.querySelector('[role="menu"]'));
+    const item = Array.from(menu.querySelectorAll('[role="menuitem"]')).find((button) => button.textContent === label);
+    assert.ok(item);
+    click(item);
+    return until(() => turn.querySelector('.message-change form'));
+  };
+  const button = (form, label) => Array.from(form.querySelectorAll('button')).find((item) => item.textContent === label);
+  const submit = (form) => {
+    const event = document.createEvent('Event');
+    event.initEvent('submit', true, true);
+    form.dispatchEvent(event);
+  };
+
+  const edit = await action('编辑消息');
+  const textarea = edit.querySelector('textarea');
+  const setValue = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+  setValue.call(textarea, '虚构纸船的编辑草稿');
+  const input = document.createEvent('Event');
+  input.initEvent('input', true, false);
+  textarea.dispatchEvent(input);
+  assert.equal(edit.querySelector('[type="submit"], .button-primary').disabled, false);
+  const revised = await request(api, 'POST', `/v1/turns/${source.id}/edit`, { version: source.messageVersion, message: '另一端更新的虚构纸船' });
+  assert.equal(revised.status, 200);
+  click(document.querySelector('[aria-label="刷新页面数据"]'));
+  await until(() => edit.querySelector('[role="status"]')?.textContent.includes('你的编辑草稿已保留'));
+  assert.equal(textarea.value, '虚构纸船的编辑草稿');
+  submit(edit);
+  assert.equal(calls.filter((row) => row.path.endsWith('/edit')).length, 0);
+  click(button(edit, '按上方最新消息继续'));
+  await until(() => !edit.querySelector('.button-primary').disabled);
+  submit(edit);
+  await until(() => chat.turn(source.id).message === '虚构纸船的编辑草稿');
+  await until(() => document.querySelector('.chat-status-label')?.textContent === '空闲');
+  const editWrites = calls.filter((row) => row.path === `/v1/turns/${source.id}/edit`);
+  assert.equal(editWrites.length, 1);
+  assert.notEqual(editWrites[0].value.version, source.messageVersion);
+  await until(() => !turn.querySelector('.message-change'));
+
+  const cancel = await action('删除消息…');
+  assert.equal(store.turn(source.id).deletedAt ?? null, null);
+  click(button(cancel, '保留消息'));
+  await until(() => !turn.querySelector('.message-change'));
+  assert.equal(calls.filter((row) => row.path.endsWith('/delete')).length, 0);
+  const confirm = await action('删除消息…');
+  assert.ok(!confirm.querySelector('textarea'));
+  assert.equal(calls.filter((row) => row.path.endsWith('/delete')).length, 0);
+  const latest = chat.turn(source.id).messageVersion;
+  submit(confirm);
+  await until(() => !document.querySelector(`[data-turn-id="${source.id}"]`));
+  const deletes = calls.filter((row) => row.path === `/v1/turns/${source.id}/delete`);
+  assert.equal(deletes.length, 1);
+  assert.deepEqual(deletes[0].value, { version: latest, decision: 'delete_message' });
+});
+
+
+test('temporary page entry has its privacy notice, never saves its ID and clears its transcript when ended', async (t) => {
+  const { api, chat, store } = await lifeFixture(t);
+  const main = chat.createSession({});
+  const { document, click, calls, storage } = await openTrialDom(t, api);
+  await until(() => document.querySelector('.suggestions button') && !document.querySelector('.suggestions button').disabled);
+  click(document.querySelector('[data-nav="sessions"]'));
+  click(await until(() => document.querySelector('.temporary-entry')));
+  const banner = await until(() => document.querySelector('.privacy-banner'));
+  assert.match(banner.textContent, /不加入记忆/);
+  const temporaryId = await until(() => {
+    const call = calls.filter((row) => row.method === 'GET' && /^\/v1\/sessions\/[0-9a-f-]{36}$/.test(row.path)).at(-1);
+    return call && call.path.split('/').at(-1) !== main.id && call.path.split('/').at(-1);
+  });
+  assert.equal([...storage.values()].includes(temporaryId), false);
+  const marker = '虚构临时星光908';
+  chat.send(temporaryId, marker); await chat.settled();
+  click(document.querySelector('[aria-label="刷新页面数据"]'));
+  await until(() => document.querySelector('.transcript').textContent.includes(marker));
+  assert.equal(JSON.stringify([...storage]).includes(marker), false);
+  assert.equal(JSON.stringify(store.life.ordinarySnapshot()).includes(marker), false);
+  click(banner.querySelector('button'));
+  await until(() => !document.querySelector('.privacy-banner'));
+  assert.equal(document.querySelector('.transcript').textContent.includes(marker), false);
+  assert.deepEqual([...storage.values()], [main.id]);
+  assert.equal((await request(api, 'GET', `/v1/sessions/${temporaryId}`)).status, 404);
+});
+
+test('memory page shows corrected content with provenance and its forget action is versioned and explicit about remaining history', async (t) => {
+  const { api, chat, store, send } = await lifeFixture(t);
+  const main = chat.createSession({});
+  await send(main.id, '/remember 虚构纸张：虚构暖白');
+  const old = store.life.memories()[0];
+  const { document, click, calls } = await openTrialDom(t, api);
+  await until(() => document.querySelector('.message-user'));
+  await openSecondary({ document, click }, 'memory');
+  const first = await until(() => document.querySelector('.memory-card'));
+  assert.match(first.textContent, /虚构暖白/); assert.match(first.textContent, /查看来源/);
+  click(Array.from(first.querySelectorAll('button')).find((button) => button.textContent === '更正'));
+  assert.equal((await until(() => first.querySelector('[aria-label="更正后的内容"]'))).value, '虚构暖白');
+  const fact = store.life.writeMemory({ sessionId: main.id, key: old.key, value: '虚构雾灰', expectedVersion: old.version });
+  click(document.querySelector('[aria-label="刷新页面数据"]'));
+  const card = await until(() => {
+    const next = document.querySelector('.memory-card'); return next?.textContent.includes('虚构雾灰') && next;
+  });
+  assert.match(card.querySelector('.memory-conflict').textContent, /你打开时：虚构暖白.*当前内容：虚构雾灰/s);
+  assert.equal(card.querySelector('.life-form .button-primary').disabled, true);
+  click(Array.from(card.querySelectorAll('button')).find((button) => button.textContent === '取消'));
+  await until(() => !card.querySelector('.life-form'));
+  assert.equal(card.textContent.includes('虚构暖白'), false);
+  const forget = Array.from(card.querySelectorAll('button')).find((button) => button.textContent === '忘记这条');
+  click(forget); click(forget);
+  await until(() => store.life.memories().length === 0);
+  await until(() => document.querySelector('.notice')?.textContent.includes('历史备份'));
+  assert.equal(calls.filter((call) => call.path === '/v1/memory/forget').length, 1);
+  assert.equal(calls.find((call) => call.path === '/v1/memory/forget').value.version, fact.version);
+  assert.equal(store.turns(main.id).length, 1);
+});

@@ -1,0 +1,7 @@
+[Unit]
+Description=Verify and publish the Sonetto Harness candidate %i
+
+[Service]
+Type=oneshot
+EnvironmentFile=%E/sonetto/maintenance/%i/publish.env
+ExecStart=/usr/bin/env node ${SONETTO_PUBLISHER_ENTRY} %E/sonetto/maintenance/%i/candidate.json

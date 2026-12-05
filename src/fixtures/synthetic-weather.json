@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "location": "示例城市",
+  "daily": { "summary": "多云（合成测试天气）", "temperatureMinC": 18, "temperatureMaxC": 25 }
+}
